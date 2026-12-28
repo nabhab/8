@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر الأحياء السري: شعبة الديدان المنبسطة</title>
+    <!-- تصميم مدمج بالكامل يعمل 100% بدون إنترنت (أوفلاين) -->
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --bg-dark: #0b1120;
+            --bg-card: #131d31;
+            --bg-slate-900: #0f172a;
+            --bg-slate-800: #1e293b;
+            --border-slate-700: #334155;
+            --border-slate-600: #475569;
+            --text-main: #e2e8f0;
+            --text-white: #ffffff;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --cyan-300: #67e8f9;
+            --cyan-400: #22d3ee;
+            --cyan-500: #06b6d4;
+            --cyan-600: #0891b2;
+            --teal-400: #2dd4bf;
+            --teal-500: #14b8a6;
+            --emerald-100: #d1fae5;
+            --emerald-300: #6ee7b7;
+            --emerald-400: #34d399;
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            --amber-300: #fcd34d;
+            --amber-400: #fbbf24;
+            --amber-500: #f59e0b;
+            --red-200: #fecaca;
+            --red-400: #f87171;
+            --red-500: #ef4444;
+        }
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+        ::selection { background-color: var(--cyan-500); color: var(--bg-slate-900); }
+
+        /* تأثير الشبكة المخبرية الخفيفة */
+        .lab-grid {
+            background-size: 32px 32px;
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+        }
+
+        /* أدوات التخطيط الأساسية (بديل Tailwind للعمل أوفلاين) */
+        .hidden { display: none !important; }
+        .block { display: block; }
+        .inline-block { display: inline-block; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-1 { flex: 1 1 0%; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .justify-end { justify-content: flex-end; }
+        .grid { display: grid; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+        .gap-1 { gap: 0.25rem; }
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-5 > * + * { margin-top: 1.25rem; }
+
+        .w-full { width: 100%; }
+        .w-5 { width: 1.25rem; }
+        .w-7 { width: 1.75rem; }
+        .w-9 { width: 2.25rem; }
+        .h-full { height: 100%; }
+        .h-px { height: 1px; }
+        .h-3 { height: 0.75rem; }
+        .h-5 { height: 1.25rem; }
+        .h-7 { height: 1.75rem; }
+        .h-9 { height: 2.25rem; }
+        .max-w-2xl { max-width: 42rem; }
+        .max-w-4xl { max-width: 56rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .my-2 { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+        .my-5 { margin-top: 1.25rem; margin-bottom: 1.25rem; }
+        .mt-1\.5 { margin-top: 0.375rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-5 { margin-top: 1.25rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-1\.5 { margin-bottom: 0.375rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+
+        .p-3 { padding: 0.75rem; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .p-6 { padding: 1.5rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+        .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+
+        .sticky { position: sticky; }
+        .top-0 { top: 0; }
+        .z-50 { z-index: 50; }
+        .overflow-hidden { overflow: hidden; }
+        .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        .border { border: 1px solid var(--border-slate-700); }
+        .border-2 { border: 2px solid var(--border-slate-700); }
+        .border-b { border-bottom: 1px solid var(--bg-slate-800); }
+        .border-t { border-top: 1px solid rgba(30, 41, 59, 0.6); }
+        .border-slate-800 { border-color: var(--bg-slate-800); }
+        .border-slate-700 { border-color: var(--border-slate-700); }
+        .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+        .border-slate-600 { border-color: var(--border-slate-600); }
+        .border-cyan-500 { border-color: var(--cyan-500); }
+        .border-cyan-500\/30 { border-color: rgba(6, 182, 212, 0.3); }
+        .border-cyan-500\/40 { border-color: rgba(6, 182, 212, 0.4); }
+        .border-cyan-500\/50 { border-color: rgba(6, 182, 212, 0.5); }
+        .border-emerald-500 { border-color: var(--emerald-500); }
+        .border-emerald-500\/40 { border-color: rgba(16, 185, 129, 0.4); }
+        .border-emerald-500\/50 { border-color: rgba(16, 185, 129, 0.5); }
+        .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3); }
+        .border-amber-500\/50 { border-color: rgba(245, 158, 11, 0.5); }
+        .border-red-500\/50 { border-color: rgba(239, 68, 68, 0.5); }
+        .border-red-500\/70 { border-color: rgba(239, 68, 68, 0.7); }
+
+        .bg-lab-card { background-color: var(--bg-card); }
+        .bg-lab-card\/90 { background-color: rgba(19, 29, 49, 0.9); }
+        .bg-lab-card\/95 { background-color: rgba(19, 29, 49, 0.95); }
+        .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+        .bg-slate-900\/80 { background-color: rgba(15, 23, 42, 0.8); }
+        .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.6); }
+        .bg-slate-800 { background-color: var(--bg-slate-800); }
+        .bg-slate-700\/80 { background-color: rgba(51, 65, 85, 0.8); }
+        .bg-cyan-500 { background-color: var(--cyan-500); }
+        .bg-cyan-500\/10 { background-color: rgba(6, 182, 212, 0.1); }
+        .bg-cyan-500\/15 { background-color: rgba(6, 182, 212, 0.15); }
+        .bg-cyan-500\/20 { background-color: rgba(6, 182, 212, 0.2); }
+        .bg-emerald-600 { background-color: var(--emerald-600); }
+        .bg-emerald-500\/10 { background-color: rgba(16, 185, 129, 0.1); }
+        .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2); }
+        .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
+        .bg-red-500 { background-color: var(--red-500); }
+        .bg-red-500\/10 { background-color: rgba(239, 68, 68, 0.1); }
+        .bg-red-500\/15 { background-color: rgba(239, 68, 68, 0.15); }
+        .bg-gradient-to-l { background-image: linear-gradient(to left, var(--cyan-600), var(--teal-500)); }
+
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .text-\[11px\] { font-size: 11px; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        .text-5xl { font-size: 3rem; line-height: 1; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .leading-tight { line-height: 1.25; }
+        .leading-relaxed { line-height: 1.625; }
+        .tracking-wide { letter-spacing: 0.025em; }
+        .underline { text-decoration: underline; }
+
+        .text-white { color: var(--text-white); }
+        .text-slate-100 { color: #f1f5f9; }
+        .text-slate-200 { color: var(--text-main); }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: var(--text-muted); }
+        .text-slate-500 { color: var(--text-dim); }
+        .text-slate-950 { color: #020617; }
+        .text-cyan-300 { color: var(--cyan-300); }
+        .text-cyan-400 { color: var(--cyan-400); }
+        .text-emerald-100 { color: var(--emerald-100); }
+        .text-emerald-300 { color: var(--emerald-300); }
+        .text-emerald-400 { color: var(--emerald-400); }
+        .text-amber-300 { color: var(--amber-300); }
+        .text-amber-400 { color: var(--amber-400); }
+        .text-red-200 { color: var(--red-200); }
+        .text-red-400 { color: var(--red-400); }
+
+        .opacity-30 { opacity: 0.3; }
+        .opacity-50 { opacity: 0.5; }
+        .opacity-75 { opacity: 0.75; }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -4px rgba(0, 0, 0, 0.25); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .cursor-pointer { cursor: pointer; }
+        .cursor-default { cursor: default; }
+        .cursor-not-allowed { cursor: not-allowed; }
+        .transition { transition: all 0.2s ease; }
+        .transition-all { transition-property: all; }
+        .duration-1000 { transition-duration: 1000ms; }
+        .ease-linear { transition-timing-function: linear; }
+
+        button { font-family: inherit; background: none; border: none; }
+        input { font-family: inherit; }
+        input:focus { outline: none; border-color: var(--cyan-500); }
+
+        .hover\:bg-slate-800:hover { background-color: var(--bg-slate-800); }
+        .hover\:bg-slate-700:hover { background-color: #334155; }
+        .hover\:bg-emerald-500:hover { background-color: var(--emerald-500); }
+        .hover\:bg-cyan-400:hover { background-color: var(--cyan-400); }
+        .hover\:border-slate-500:hover { border-color: #64748b; }
+        .hover\:border-cyan-500\/70:hover { border-color: rgba(6, 182, 212, 0.7); }
+        .hover\:text-cyan-400:hover { color: var(--cyan-400); }
+        .bg-gradient-to-l:hover { background-image: linear-gradient(to left, var(--cyan-500), var(--teal-400)); }
+        .active\:scale-\[0\.99\]:active { transform: scale(0.99); }
+
+        /* توافق الشاشات الأكبر (sm >= 640px) */
+        @media (min-width: 640px) {
+            .sm\:inline { display: inline; }
+            .sm\:block { display: block; }
+            .sm\:flex-row { flex-direction: row; }
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm\:gap-4 { gap: 1rem; }
+            .sm\:p-4 { padding: 1rem; }
+            .sm\:p-5 { padding: 1.25rem; }
+            .sm\:p-8 { padding: 2rem; }
+            .sm\:p-10 { padding: 2.5rem; }
+            .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        }
+
+        /* حركات بصرية ناعمة */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(6, 182, 212, 0.25); }
+            50% { box-shadow: 0 0 28px rgba(6, 182, 212, 0.55); }
+        }
+        .glow-card {
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+        .animate-pulse {
+            animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* شريط التقدم المرئي للمراحل */
+        .stage-stepper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 1rem;
+        }
+        .step-dot {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            border: 2px solid var(--border-slate-700);
+            background-color: var(--bg-slate-800);
+            color: var(--text-muted);
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+        .step-dot.done {
+            background-color: rgba(16, 185, 129, 0.2);
+            border-color: var(--emerald-500);
+            color: var(--emerald-300);
+        }
+        .step-dot.active {
+            background-color: rgba(6, 182, 212, 0.2);
+            border-color: var(--cyan-400);
+            color: var(--text-white);
+            box-shadow: 0 0 12px rgba(34, 211, 238, 0.4);
+        }
+        .step-line {
+            height: 3px;
+            flex: 1;
+            max-width: 3rem;
+            background-color: var(--bg-slate-800);
+            transition: background-color 0.25s ease;
+        }
+        .step-line.done {
+            background-color: var(--emerald-500);
+        }
+
+        /* لوحة التأثير الاحتفالي (Confetti) */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* تنسيق الطباعة لشهادة الإنجاز */
+        @media print {
+            body { background: #ffffff !important; color: #000000 !important; }
+            .no-print { display: none !important; }
+            #confettiCanvas { display: none !important; }
+    </style>
+</head>
+<body class="lab-grid flex flex-col justify-between selection:bg-cyan-500 selection:text-slate-900">
+
+    <!-- لوحة التأثير الاحتفالي عند الفوز -->
+    <canvas id="confettiCanvas" class="hidden no-print"></canvas>
+
+    <!-- الشريط العلوي (الهيدر) -->
+    <header class="no-print sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 py-3">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400">
+                    <!-- أيقونة مجهر SVG -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base font-bold text-slate-100 leading-tight">مختبر الأحياء السري</h1>
+                    <p class="text-[11px] text-cyan-400">شعبة الديدان المنبسطة</p>
+                </div>
+            </div>
+
+            <!-- زر كتم/تشغيل الصوت -->
+            <button id="muteBtn" onclick="toggleMute()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition cursor-pointer" title="تشغيل أو كتم الصوت">
+                <span id="muteIcon">🔊</span>
+                <span id="muteText" class="hidden sm:inline">الصوت مفعّل</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col justify-center">
+
+        <!-- 1. شاشة البداية (Start Screen) -->
+        <section id="startScreen" class="w-full max-w-2xl mx-auto">
+            <div class="bg-lab-card/90 backdrop-blur-md border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl glow-card">
+                <div class="text-center mb-6">
+                    <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold mb-3">
+                        مهمة علمية • الصف الثامن
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                        فك شيفرة الديدان المنبسطة
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        أهلاً بك أيها الباحث! أُغلق المختبر السري ولن يُفتح إلا بعد اجتياز ٥ مراحل علمية مستندة بالكامل إلى درس <span class="text-cyan-300 font-semibold">شعبة الديدان المنبسطة (Phylum Platyhelminthes)</span>.
+                    </p>
+                </div>
+
+                <!-- بطاقة متابعة التقدم المحفوظ (تظهر فقط عند وجود بيانات في localStorage) -->
+                <div id="resumeBox" class="hidden mb-6 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 text-center">
+                    <p class="text-emerald-300 text-sm font-bold mb-1">تم العثور على مهمة محفوظة!</p>
+                    <p id="resumeDetails" class="text-xs text-slate-300 mb-3"></p>
+                    <div class="flex flex-col sm:flex-row gap-2 justify-center">
+                        <button onclick="resumeGame()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition cursor-pointer">
+                            متابعة اللعب من حيث توقفت
+                        </button>
+                        <button onclick="clearSavedAndReset()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold text-sm transition cursor-pointer">
+                            بدء لعبة جديدة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- نموذج بدء لعبة جديدة -->
+                <div id="newGameForm" class="space-y-5">
+                    <div>
+                        <label for="playerNameInput" class="block text-sm font-bold text-slate-200 mb-2">اسم الباحث (الطالب):</label>
+                        <input type="text" id="playerNameInput" placeholder="أدخل اسمك هنا..." class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-cyan-500 focus:outline-none text-white text-sm sm:text-base transition" />
+                        <p id="nameError" class="hidden text-red-400 text-xs mt-1.5 font-semibold">يرجى إدخال اسمك لبدء المهمة.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-200 mb-2">اختر وضع اللعب:</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" id="modeChallengeBtn" onclick="selectMode('challenge')" class="mode-btn p-4 rounded-2xl border-2 border-cyan-500 bg-cyan-500/15 text-right transition cursor-pointer">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-white text-sm">وضع التحدي</span>
+                                    <span class="text-lg">⏱️</span>
+                                </div>
+                                <p class="text-xs text-slate-300">مع مؤقت ٣٠ ثانية لكل مرحلة</p>
+                            </button>
+
+                            <button type="button" id="modeExploreBtn" onclick="selectMode('explore')" class="mode-btn p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/60 hover:border-slate-500 text-right transition cursor-pointer">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-white text-sm">وضع الاستكشاف</span>
+                                    <span class="text-lg">🔬</span>
+                                </div>
+                                <p class="text-xs text-slate-300">بدون مؤقت زمني</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button onclick="startNewGame()" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-cyan-600 to-teal-500 hover:from-cyan-500 hover:to-teal-400 text-slate-950 font-extrabold text-base shadow-lg shadow-cyan-500/20 transition transform active:scale-[0.99] cursor-pointer">
+                        ابدأ المهمة الآن ←
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. شاشة اللعب (Game Screen) -->
+        <section id="gameScreen" class="hidden w-full">
+            <!-- شريط الحالة: الاسم، القلوب، النقاط، المرحلة -->
+            <div class="bg-lab-card border border-slate-700/80 rounded-2xl p-3 sm:p-4 mb-4 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+                <div class="flex items-center gap-3">
+                    <div class="px-3 py-1 rounded-xl bg-slate-800 border border-slate-700 text-xs sm:text-sm font-bold text-cyan-300">
+                        المرحلة <span id="stageNumText">1</span> / 5
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-300 font-semibold hidden sm:block">
+                        الباحث: <span id="displayPlayerName" class="text-white font-bold"></span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <!-- القلوب -->
+                    <div id="heartsDisplay" class="flex items-center gap-1 text-lg" title="المحاولات المتبقية">
+                        <span>❤️</span><span>❤️</span><span>❤️</span>
+                    </div>
+                    <!-- النقاط -->
+                    <div class="px-3 py-1 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-bold">
+                        النقاط: <span id="scoreText">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط التقدم المرئي للمراحل (5 دوائر متصلة) -->
+            <div id="stageStepper" class="stage-stepper" aria-label="تقدم المراحل"></div>
+
+            <!-- شريط المؤقت الزمني (يظهر فقط في وضع التحدي) -->
+            <div id="timerContainer" class="hidden mb-4">
+                <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                    <span class="text-slate-300">الوقت المتبقي للمرحلة</span>
+                    <span id="timerNumber" class="text-cyan-400 text-sm">30 ثانية</span>
+                </div>
+                <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+                    <div id="timerBar" class="h-full bg-cyan-500 transition-all duration-1000 ease-linear" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <!-- بطاقة المرحلة الحالية -->
+            <div id="stageCard" class="bg-lab-card/95 border border-slate-700/80 rounded-3xl p-5 sm:p-8 shadow-2xl">
+                <div class="mb-4">
+                    <span id="stageBadge" class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold mb-2"></span>
+                    <h3 id="questionText" class="text-lg sm:text-2xl font-bold text-white leading-relaxed"></h3>
+                </div>
+
+                <!-- حاوية الرسوم التوضيحية العلمية (SVG مدمج يعمل أوفلاين) -->
+                <div id="stageDiagram" class="hidden my-4 p-4 rounded-2xl bg-slate-900/60 border border-slate-700/80 flex flex-wrap items-center justify-center gap-6"></div>
+
+                <!-- خيارات الإجابة (الاختيار من متعدد) -->
+                <div id="optionsContainer" class="grid grid-cols-1 gap-3 my-5"></div>
+
+                <!-- حاوية الألغاز التفاعلية (الترتيب في المرحلة ٣ / التصنيف في المرحلة ٥) -->
+                <div id="interactiveContainer" class="hidden my-5 space-y-3"></div>
+
+                <!-- صندوق التغذية الراجعة (تفسير علمي أو تلميح) -->
+                <div id="feedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border text-sm sm:text-base leading-relaxed mt-4">
+                    <div id="feedbackTitle" class="font-extrabold mb-1"></div>
+                    <p id="feedbackBody" class="text-slate-200"></p>
+                </div>
+
+                <!-- زر الانتقال للمرحلة التالية -->
+                <div id="nextBtnWrapper" class="hidden mt-5 flex justify-end">
+                    <button id="nextBtn" onclick="nextStage()" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm sm:text-base transition cursor-pointer">
+                        الانتقال للمرحلة التالية ←
+                    </button>
+                </div>
+            </div>
+
+            <!-- زر حفظ والخروج مؤقتاً -->
+            <div class="mt-4 text-center">
+                <button onclick="exitToMenu()" class="text-xs text-slate-400 hover:text-cyan-400 underline transition cursor-pointer">
+                    حفظ التقدم والعودة للشاشة الرئيسية
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. شاشة النهاية / شهادة الإنجاز (End Screen) -->
+        <section id="endScreen" class="hidden w-full max-w-2xl mx-auto">
+            <div class="print-cert bg-lab-card border-2 border-cyan-500/50 rounded-3xl p-6 sm:p-10 text-center shadow-2xl glow-card">
+                <div id="endEmoji" class="text-5xl mb-3">🏆</div>
+                <h2 id="endTitle" class="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                    شهادة إنجاز علمي
+                </h2>
+                <p id="endSubtitle" class="text-slate-300 text-sm sm:text-base mb-6"></p>
+
+                <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5 mb-6 space-y-3">
+                    <div class="text-xs text-cyan-400 font-bold tracking-wide">تُمنح هذه الشهادة إلى الباحث/ة</div>
+                    <div id="certPlayerName" class="text-2xl font-extrabold text-white"></div>
+                    <!-- رتبة الباحث (Badge) -->
+                    <div>
+                        <span id="certBadge" class="inline-block px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 text-xs font-bold"></span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 pt-2 text-sm">
+                        <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
+                            <div class="text-xs text-slate-400 mb-1">النتيجة النهائية</div>
+                            <div id="certScore" class="font-extrabold text-amber-300 text-base"></div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
+                            <div class="text-xs text-slate-400 mb-1">القلوب المتبقية</div>
+                            <div id="certHearts" class="font-extrabold text-emerald-300 text-base"></div>
+                        </div>
+                    </div>
+                    <div class="h-px bg-slate-700/80 my-2"></div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                        <span id="certDate"></span>
+                        <span class="font-bold text-cyan-300">بإشراف الأستاذ نبهان النبهان</span>
+                    </div>
+                </div>
+
+                <div class="no-print flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="openSummaryModal()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition cursor-pointer">
+                        مراجعة خلاصة الدرس
+                    </button>
+                    <button onclick="restartFromEnd()" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition cursor-pointer">
+                        إعادة التحدي
+                    </button>
+                    <button onclick="window.print()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-sm transition cursor-pointer">
+                        طباعة النتيجة 🖨️
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- نافذة ملخص الدرس للمراجعة السريعة (Modal) -->
+        <div id="summaryModal" class="hidden no-print" style="position:fixed;inset:0;z-index:120;background:rgba(2,6,23,0.82);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem;">
+            <div class="bg-lab-card border border-cyan-500/40 rounded-3xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl" style="max-height:88vh;overflow-y:auto;">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-700">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-cyan-300">خلاصة درس: شعبة الديدان المنبسطة</h3>
+                    <button onclick="closeSummaryModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold cursor-pointer" aria-label="إغلاق">✕</button>
+                </div>
+                <div class="space-y-3 text-sm text-slate-200 leading-relaxed text-right">
+                    <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-700">
+                        <div class="font-bold text-cyan-400 mb-1">1. البيئة والشكل الخارجي (الشريطية العزلاء)</div>
+                        <p>تتطفل على المعي الدقيق للإنسان وتتثبت بوساطة أربعة محاجم. يتألف جسمها من رأس صغير وعنق ينقسم ليعطي حلقات فتية (صغيرة قريبة من العنق) وحلقات ناضجة تمتد حتى نهاية الجسم (الطول 8 - 12 متر).</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-700">
+                        <div class="font-bold text-cyan-400 mb-1">2. الوظائف الحيوية</div>
+                        <p>خنثى والإلقاح ذاتي، مجردة من أعضاء الحركة، ليس لها أعضاء حس ولديها جهاز عصبي بسيط، وتمتص غذاءها المهضوم مباشرة عن طريق سطح جسمها وليس لها فم أو جهاز هضم أو تنفس أو نقل تكيفاً مع الحياة الطفيلية.</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-700">
+                        <div class="font-bold text-cyan-400 mb-1">3. دورة الحياة (العزلاء)</div>
+                        <p>بيضة ملقحة (تخرج مع البراز وتصل للأعشاب) ← تصل لمعدة البقرة فيخرج جنين مسدس الأشواك ← يخترق جدار الأمعاء إلى عضلات البقر متحولاً إلى حويصل مذنب ← يتناول الإنسان لحم البقر غير المطهو جيداً فتتحول في المعي الدقيق إلى دودة شريطية كاملة.</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-700">
+                        <div class="font-bold text-cyan-400 mb-1">4. الأعراض والوقاية</div>
+                        <p>تسبب اضطرابات هضمية (إسهال وإمساك وفقدان الشهية)، وفقر الدم لأنها تتغذى على الغذاء المهضوم للإنسان، وتفرز السموم التي تسبب اضطرابات عصبية. للوقاية: الامتناع عن تناول لحم البقر النيئ أو غير المطهو جيداً، مراقبة اللحوم في المسلخ، نظافة غذاء الأبقار، وعدم التغوط في الحقول.</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-700">
+                        <div class="font-bold text-cyan-400 mb-1">5. المقارنة مع الشريطية المسلحة</div>
+                        <p>المسلحة رأسها مجهز بإكليلين من الأشواك إضافة إلى المحاجم الأربعة، طولها حوالي 6 أمتار، تنتقل عن طريق تناول لحم الخنزير النيء أو غير المطهو جيداً، وهي أكثر خطورة من العزلاء لشدة تثبتها بجدار المعي الدقيق.</p>
+                    </div>
+                </div>
+                <div class="mt-5 text-center">
+                    <button onclick="closeSummaryModal()" class="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm cursor-pointer">
+                        إغلاق الخلاصة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer class="no-print text-center py-4 px-4 text-xs text-slate-500 border-t border-slate-800/60">
+        إعداد الأستاذ نبهان النبهان
+    </footer>
+
+    <script>
+        // ============================================================
+        // 1. بيانات المراحل الخمس (ملتزمة بنسبة ١٠٠٪ بالنص المرفق فقط)
+        // ============================================================
+        const STAGES = [
+            {
+                badge: "المرحلة ١: البيئة والشكل الخارجي",
+                question: "تتطفل الدودة الشريطية العزلاء على المعي الدقيق للإنسان. ممَّ يتألف جسمها، وما العضو الموجود على الرأس ويساعدها على الالتصاق بجدار المعي الدقيق؟",
+                options: [
+                    "رأس صغير عليه أربعة محاجم، يليه عنق ينقسم ليعطي حلقات فتية وحلقات ناضجة",
+                    "رأس صغير مجهز بإكليلين من الأشواك فقط دون محاجم",
+                    "جسم غير مقسم إلى حلقات ومغطى بأرجل صغيرة للحركة",
+                    "رأس عليه أعضاء حس وعيون، يليه فم وجهاز هضم"
+                ],
+                correctIndex: 0,
+                explanation: "تتطفل الدودة الشريطية العزلاء على المعي الدقيق للإنسان وتتثبت بوساطة المحاجم الأربعة على جدار المعي، ويتألف جسم الدودة من رأس صغير وعنق ينقسم ليعطي حلقات جديدة وعدداً كبيراً من الحلقات: حلقات فتية صغيرة قريبة من العنق، وحلقات ناضجة تمتد حتى نهاية الجسم.",
+                hint: "تذكر من النشاط الأول: يتألف جسم الدودة الشريطية العزلاء من رأس صغير عليه أربعة محاجم، يليه عنق، ثم حلقات فتية وحلقات ناضجة."
+            },
+            {
+                badge: "المرحلة ٢: الوظائف الحيوية",
+                question: "أي من العبارات الآتية تصف بدقة الوظائف الحيوية للدودة الشريطية العزلاء تكيفاً مع الحياة الطفيلية؟",
+                options: [
+                    "تمتلك فماً وجهاز هضم، ولديها جهاز تنفس ونقل",
+                    "الدودة منفصلة الجنس والإلقاح غير ذاتي، ولها أرجل صغيرة للحركة",
+                    "تمتص غذاءها جاهزاً عن طريق سطح جسمها مباشرة، وليس لها فم أو جهاز هضم أو جهاز تنفس أو نقل",
+                    "تمتلك أعضاء حس على الرأس ولا تمتلك جهازاً عصبياً"
+                ],
+                correctIndex: 2,
+                explanation: "ليس للدودة الشريطية أعضاء حس ولديها جهاز عصبي بسيط مؤلف من عقد عصبية في الرأس وعصبان يمتدان على طول الجسم، وتمتص الدودة الغذاء المهضوم عن طريق سطح جسمها مباشرة وليس لها فم أو جهاز هضم أو جهاز تنفس أو نقل تكيفاً مع الحياة الطفيلية، وهي مجردة من أعضاء الحركة، وكل حلقة تحتوي على جهاز تكاثر ذكري وأنثوي (خنثى والإلقاح ذاتي).",
+                hint: "راجع جدول الوظائف الحيوية: الدودة خنثى، مجردة من أعضاء الحركة، وليس لها فم أو جهاز هضم أو جهاز تنفس أو نقل، وتمتص غذاءها جاهزاً عن طريق سطح جسمها مباشرة."
+            },
+            {
+                badge: "المرحلة ٣: دورة حياة الدودة الشريطية العزلاء",
+                type: "order",
+                question: "رتّب المراحل الآتية لدورة حياة الدودة الشريطية العزلاء ترتيباً صحيحاً بالنقر عليها بالترتيب من البداية حتى النهاية:",
+                items: [
+                    { id: "egg", text: "بيضة ملقحة" },
+                    { id: "embryo", text: "جنين مسدس الأشواك" },
+                    { id: "cyst", text: "حويصل مذنب" },
+                    { id: "adult", text: "دودة شريطية كاملة" }
+                ],
+                correctOrder: ["egg", "embryo", "cyst", "adult"],
+                explanation: "تخرج الحلقة الناضجة من جسم الإنسان مع البراز ثم تنفجر ويخرج منها البيض على الأعشاب. تصل البيضة لمعدة البقرة وتنحل قشرتها ليخرج جنين مسدس الأشواك، ثم يخترق الجنين جدار الأمعاء ليصل إلى عضلات البقر متحولاً إلى حويصل مذنب، وعندما يتناول الإنسان لحم البقر غير المطهو جيداً يدخل الحويصل المذنب للمعي الدقيق ويتحول إلى دودة شريطية كاملة.",
+                hint: "تتبع المخطط في النشاط الثالث والتقويم النهائي: تبدأ الدورة بـ (بيضة ملقحة) وتنتهي بـ (دودة شريطية كاملة)."
+            },
+            {
+                badge: "المرحلة ٤: الأعراض وطرق الوقاية",
+                question: "استناداً إلى قصة مرض سامر، لماذا تتسبب الدودة الشريطية العزلاء للإنسان بالإصابة بفقر الدم، وما أحد أهم طرق الوقاية منها؟",
+                options: [
+                    "لأنها تتغذى على الغذاء المهضوم للإنسان؛ والوقاية بالامتناع عن تناول لحم البقر النيئ أو غير المطهو بشكل جيد",
+                    "لأنها تسبب أضراراً في الرئتين؛ والوقاية بغسل اليدين بالماء فقط",
+                    "لأنها تعيش في دم الإنسان؛ والوقاية بعدم السباحة في الأنهار",
+                    "لأنها تمنع شرب الماء؛ والوقاية بتناول الخضار نيئة"
+                ],
+                correctIndex: 0,
+                explanation: "تتسبب الدودة الشريطية العزلاء للإنسان بالإصابة بفقر الدم لأنها تتغذى على الغذاء المهضوم للإنسان، كما تسبب اضطرابات هضمية مثل الإسهال والإمساك وفقدان الشهية للطعام وتفرز السموم التي تسبب اضطرابات عصبية. ومن طرق الوقاية: الامتناع عن تناول لحم البقر النيئ أو غير المطهو بشكل جيد، مراقبة لحوم البقر من قبل الطبيب في المسلخ، الاهتمام بنظافة غذاء الأبقار، وعدم التغوط في الحقول والمزارع التي تستخدم للرعي.",
+                hint: "تذكر إجابة التقويم النهائي: لماذا تسبب الشريطية العزلاء فقر الدم؟ وماذا نصح الطبيب لتجنب الإصابة بها من لحم البقر؟"
+            },
+            {
+                badge: "المرحلة ٥: مقارنة الشريطية العزلاء بالمسلحة",
+                type: "classify",
+                question: "صنّف كل صفة من الصفات الآتية بنقرها واختيار نوع الدودة الشريطية الصحيح لها:",
+                items: [
+                    { text: "عليه أربعة محاجم وإكليلين من الأشواك", target: "armed" },
+                    { text: "طولها من 8 إلى 12 متر", target: "unarmed" },
+                    { text: "تنتقل بتناول لحم الخنزير النيء أو غير المطهو جيداً", target: "armed" },
+                    { text: "تنتقل بتناول لحم البقر النيئ أو غير المطهو جيداً", target: "unarmed" },
+                    { text: "أكثر خطورة لشدة تثبتها على جدار المعي", target: "armed" }
+                ],
+                explanation: "الدودة الشريطية المسلحة تشبه العزلاء بشكلها وتطفلها على المعي الدقيق للإنسان، لكنها تختلف عنها بأن رأسها مجهز بإكليلين من الأشواك إضافة إلى المحاجم الأربعة، وطولها حوالي 6 أمتار (مقابل 8 إلى 12 متر للعزلاء)، وتنتقل إلى الإنسان عن طريق تناول لحم الخنزير النيء أو غير المطهو بشكل جيد، وتعد أكثر خطورة من الدودة العزلاء لشدة تثبتها بجدار المعي الدقيق بواسطة الأشواك.",
+                hint: "راجع جدول المقارنة بين الشريطية المسلحة والعزلاء من حيث: الرأس، الطول، كيفية الانتقال، والخطورة."
+            }
+        ];
+
+        // ============================================================
+        // 2. حالة اللعبة ومفاتيح التخزين المحلي (localStorage)
+        // ============================================================
+        const STORAGE_KEY = 'flatworms_edtech_game_v1';
+        let state = {
+            playerName: '',
+            mode: 'challenge', // 'challenge' | 'explore'
+            currentStage: 0,
+            score: 0,
+            hearts: 3
+        };
+        let isMuted = false;
+        let timerInterval = null;
+        let timeLeft = 30;
+        let stageAnswered = false;
+        let currentCorrectShuffledIdx = 0;
+        let confettiAnimId = null;
+        let currentOrderSelection = [];
+        let classifySelections = {};
+
+        // ============================================================
+        // 3. المؤثرات الصوتية المدمجة (Web Audio API)
+        // ============================================================
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type, duration, delay = 0, vol = 0.12) {
+            if (isMuted) return;
+            ensureAudio();
+            if (!audioCtx) return;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(audioCtx.currentTime + delay);
+            osc.stop(audioCtx.currentTime + delay + duration);
+        }
+
+        const sfx = {
+            click: () => playTone(520, 'sine', 0.08, 0, 0.08),
+            correct: () => {
+                playTone(523.25, 'triangle', 0.15, 0, 0.14);   // C5
+                playTone(659.25, 'triangle', 0.15, 0.1, 0.14); // E5
+                playTone(783.99, 'triangle', 0.25, 0.2, 0.16); // G5
+            },
+            wrong: () => {
+                playTone(220, 'sawtooth', 0.22, 0, 0.09);
+                playTone(170, 'sawtooth', 0.28, 0.12, 0.09);
+            },
+            timeout: () => {
+                playTone(300, 'square', 0.18, 0, 0.08);
+                playTone(250, 'square', 0.18, 0.2, 0.08);
+                playTone(200, 'square', 0.35, 0.4, 0.08);
+            },
+            tick: () => {
+                playTone(880, 'sine', 0.04, 0, 0.06);
+            },
+            win: () => {
+                playTone(523.25, 'triangle', 0.18, 0, 0.15);
+                playTone(659.25, 'triangle', 0.18, 0.12, 0.15);
+                playTone(783.99, 'triangle', 0.18, 0.24, 0.15);
+                playTone(1046.5, 'triangle', 0.45, 0.36, 0.18);
+            }
+        };
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            document.getElementById('muteIcon').textContent = isMuted ? '🔇' : '🔊';
+            document.getElementById('muteText').textContent = isMuted ? 'الصوت مكتوم' : 'الصوت مفعّل';
+            if (!isMuted) sfx.click();
+        }
+
+        // ============================================================
+        // 4. حفظ واسترجاع التقدم عبر localStorage
+        // ============================================================
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('تعذر حفظ البيانات في localStorage');
+            }
+        }
+
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function clearProgress() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+        }
+
+        // ============================================================
+        // 5. إدارة الشاشات والأحداث
+        // ============================================================
+        window.onload = function() {
+            const saved = loadProgress();
+            if (saved && saved.playerName && saved.currentStage < STAGES.length && saved.hearts > 0) {
+                document.getElementById('resumeBox').classList.remove('hidden');
+                const modeLabel = saved.mode === 'challenge' ? 'وضع التحدي (٣٠ ثانية)' : 'وضع الاستكشاف';
+                document.getElementById('resumeDetails').textContent =
+                    `الاسم: ${saved.playerName} | المرحلة: ${saved.currentStage + 1} من 5 | النقاط: ${saved.score} | القلوب: ${saved.hearts} | ${modeLabel}`;
+            }
+        };
+
+        function selectMode(mode) {
+            sfx.click();
+            state.mode = mode;
+            const cBtn = document.getElementById('modeChallengeBtn');
+            const eBtn = document.getElementById('modeExploreBtn');
+            if (mode === 'challenge') {
+                cBtn.className = 'mode-btn p-4 rounded-2xl border-2 border-cyan-500 bg-cyan-500/15 text-right transition cursor-pointer';
+                eBtn.className = 'mode-btn p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/60 hover:border-slate-500 text-right transition cursor-pointer';
+            } else {
+                eBtn.className = 'mode-btn p-4 rounded-2xl border-2 border-cyan-500 bg-cyan-500/15 text-right transition cursor-pointer';
+                cBtn.className = 'mode-btn p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/60 hover:border-slate-500 text-right transition cursor-pointer';
+            }
+        }
+
+        function startNewGame() {
+            sfx.click();
+            const nameInput = document.getElementById('playerNameInput').value.trim();
+            if (!nameInput) {
+                document.getElementById('nameError').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('nameError').classList.add('hidden');
+            state.playerName = nameInput;
+            state.currentStage = 0;
+            state.score = 0;
+            state.hearts = 3;
+            saveProgress();
+            showScreen('gameScreen');
+            renderStage();
+        }
+
+        function resumeGame() {
+            sfx.click();
+            const saved = loadProgress();
+            if (saved) {
+                state = saved;
+                showScreen('gameScreen');
+                renderStage();
+            }
+        }
+
+        function clearSavedAndReset() {
+            sfx.click();
+            clearProgress();
+            document.getElementById('resumeBox').classList.add('hidden');
+        }
+
+        function exitToMenu() {
+            sfx.click();
+            stopTimer();
+            saveProgress();
+            showScreen('startScreen');
+            const saved = loadProgress();
+            if (saved && saved.currentStage < STAGES.length && saved.hearts > 0) {
+                document.getElementById('resumeBox').classList.remove('hidden');
+                const modeLabel = saved.mode === 'challenge' ? 'وضع التحدي (٣٠ ثانية)' : 'وضع الاستكشاف';
+                document.getElementById('resumeDetails').textContent =
+                    `الاسم: ${saved.playerName} | المرحلة: ${saved.currentStage + 1} من 5 | النقاط: ${saved.score} | القلوب: ${saved.hearts} | ${modeLabel}`;
+            }
+        }
+
+        function showScreen(id) {
+            ['startScreen', 'gameScreen', 'endScreen'].forEach(s => {
+                document.getElementById(s).classList.add('hidden');
+            });
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        // ============================================================
+        // 6. منطق المؤقت الزمني (٣٠ ثانية)
+        // ============================================================
+        function startTimer() {
+            stopTimer();
+            const container = document.getElementById('timerContainer');
+            if (state.mode !== 'challenge') {
+                container.classList.add('hidden');
+                return;
+            }
+            container.classList.remove('hidden');
+            timeLeft = 30;
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                if (stageAnswered) {
+                    stopTimer();
+                    return;
+                }
+                timeLeft--;
+                updateTimerUI();
+                if (timeLeft <= 0) {
+                    stopTimer();
+                    handleTimeout();
+                } else if (timeLeft <= 5) {
+                    sfx.tick();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimerUI() {
+            const numEl = document.getElementById('timerNumber');
+            const barEl = document.getElementById('timerBar');
+            numEl.textContent = `${timeLeft} ثانية`;
+            const pct = Math.max(0, (timeLeft / 30) * 100);
+            barEl.style.width = `${pct}%`;
+
+            if (timeLeft <= 5) {
+                barEl.className = 'h-full bg-red-500 transition-all duration-1000 ease-linear';
+                numEl.className = 'text-red-400 text-sm animate-pulse';
+            } else {
+                barEl.className = 'h-full bg-cyan-500 transition-all duration-1000 ease-linear';
+                numEl.className = 'text-cyan-400 text-sm';
+            }
+        }
+
+        function handleTimeout() {
+            sfx.timeout();
+            state.hearts = Math.max(0, state.hearts - 1);
+            saveProgress();
+            updateHUD();
+
+            const stage = STAGES[state.currentStage];
+            const card = document.getElementById('stageCard');
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 400);
+
+            showFeedback('warning', 'انتهى الوقت! تم خصم قلب واحد.', `تلميح: ${stage.hint}`);
+
+            if (state.hearts <= 0) {
+                setTimeout(() => showEndScreen(false), 1800);
+            } else {
+                // إعادة ضبط المؤقت للمحاولة التالية
+                setTimeout(() => {
+                    if (!stageAnswered && state.hearts > 0) startTimer();
+                }, 1200);
+            }
+        }
+
+        // ============================================================
+        // 7. عرض المرحلة ومعالجة الإجابات
+        // ============================================================
+        function getDiagramSVG(stageIndex) {
+            if (stageIndex === 0) {
+                return `
+                <div class="flex flex-col items-center gap-2">
+                    <svg width="150" height="110" viewBox="0 0 150 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="رأس الدودة الشريطية العزلاء">
+                        <path d="M55 68 L95 68 L92 104 L58 104 Z" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+                        <circle cx="75" cy="42" r="28" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5"/>
+                        <circle cx="62" cy="34" r="6.5" fill="#131d31" stroke="#67e8f9" stroke-width="2"/>
+                        <circle cx="88" cy="34" r="6.5" fill="#131d31" stroke="#67e8f9" stroke-width="2"/>
+                        <circle cx="62" cy="52" r="6.5" fill="#131d31" stroke="#67e8f9" stroke-width="2"/>
+                        <circle cx="88" cy="52" r="6.5" fill="#131d31" stroke="#67e8f9" stroke-width="2"/>
+                    </svg>
+                    <span class="text-xs font-bold text-cyan-300">رأس الدودة الشريطية العزلاء (٤ محاجم وعنق)</span>
+                </div>`;
+            }
+            if (stageIndex === 4) {
+                return `
+                <div class="flex flex-col items-center gap-2">
+                    <svg width="130" height="110" viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="رأس الدودة الشريطية العزلاء">
+                        <path d="M48 70 L82 70 L80 104 L50 104 Z" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+                        <circle cx="65" cy="45" r="26" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5"/>
+                        <circle cx="53" cy="37" r="6" fill="#131d31" stroke="#67e8f9" stroke-width="2"/>
+                        <circle cx="77" cy="37" r="6" fill="#131d31" stroke="#67e8f9" stroke-width="2"/>
+                        <circle cx="53" cy="54" r="6" fill="#131d31" stroke="#67e8f9" stroke-width="2"/>
+                        <circle cx="77" cy="54" r="6" fill="#131d31" stroke="#67e8f9" stroke-width="2"/>
+                    </svg>
+                    <span class="text-xs font-bold text-cyan-300">العزلاء (٤ محاجم فقط)</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <svg width="130" height="110" viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="رأس الدودة الشريطية المسلحة">
+                        <path d="M48 70 L82 70 L80 104 L50 104 Z" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+                        <circle cx="65" cy="45" r="26" fill="#0f172a" stroke="#f87171" stroke-width="2.5"/>
+                        <!-- إكليلان من الأشواك -->
+                        <path d="M52 21 L50 10 L56 18 M59 19 L60 7 L64 18 M67 18 L70 7 L72 19 M75 19 L80 10 L78 21" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M45 27 L39 18 L48 23 M85 27 L91 18 L82 23" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="53" cy="39" r="6" fill="#131d31" stroke="#fca5a5" stroke-width="2"/>
+                        <circle cx="77" cy="39" r="6" fill="#131d31" stroke="#fca5a5" stroke-width="2"/>
+                        <circle cx="53" cy="56" r="6" fill="#131d31" stroke="#fca5a5" stroke-width="2"/>
+                        <circle cx="77" cy="56" r="6" fill="#131d31" stroke="#fca5a5" stroke-width="2"/>
+                    </svg>
+                    <span class="text-xs font-bold text-red-400">المسلحة (٤ محاجم + إكليلين من الأشواك)</span>
+                </div>`;
+            }
+            return '';
+        }
+
+        function updateHUD() {
+            document.getElementById('stageNumText').textContent = state.currentStage + 1;
+            document.getElementById('displayPlayerName').textContent = state.playerName;
+            document.getElementById('scoreText').textContent = state.score;
+            let heartsStr = '';
+            for (let i = 0; i < 3; i++) {
+                heartsStr += i < state.hearts ? '<span>❤️</span>' : '<span class="opacity-30">🖤</span>';
+            }
+            document.getElementById('heartsDisplay').innerHTML = heartsStr;
+
+            // تحديث شريط التقدم المرئي للمراحل
+            const stepper = document.getElementById('stageStepper');
+            if (stepper) {
+                let html = '';
+                for (let i = 0; i < STAGES.length; i++) {
+                    const cls = i < state.currentStage ? 'done' : (i === state.currentStage ? 'active' : '');
+                    const label = i < state.currentStage ? '✓' : (i + 1);
+                    html += `<div class="step-dot ${cls}">${label}</div>`;
+                    if (i < STAGES.length - 1) {
+                        html += `<div class="step-line ${i < state.currentStage ? 'done' : ''}"></div>`;
+                    }
+                }
+                stepper.innerHTML = html;
+            }
+        }
+
+        function renderStage() {
+            stageAnswered = false;
+            updateHUD();
+            const stage = STAGES[state.currentStage];
+            document.getElementById('stageBadge').textContent = stage.badge;
+            document.getElementById('questionText').textContent = stage.question;
+
+            const diagramEl = document.getElementById('stageDiagram');
+            if (diagramEl) {
+                const svgHtml = getDiagramSVG(state.currentStage);
+                if (svgHtml) {
+                    diagramEl.innerHTML = svgHtml;
+                    diagramEl.classList.remove('hidden');
+                } else {
+                    diagramEl.innerHTML = '';
+                    diagramEl.classList.add('hidden');
+                }
+            }
+
+            const optionsEl = document.getElementById('optionsContainer');
+            const interactiveEl = document.getElementById('interactiveContainer');
+            optionsEl.innerHTML = '';
+            interactiveEl.innerHTML = '';
+            document.getElementById('feedbackBox').classList.add('hidden');
+            document.getElementById('nextBtnWrapper').classList.add('hidden');
+
+            if (stage.type === 'order') {
+                optionsEl.classList.add('hidden');
+                interactiveEl.classList.remove('hidden');
+                renderOrderPuzzle(stage, interactiveEl);
+            } else if (stage.type === 'classify') {
+                optionsEl.classList.add('hidden');
+                interactiveEl.classList.remove('hidden');
+                renderClassifyPuzzle(stage, interactiveEl);
+            } else {
+                interactiveEl.classList.add('hidden');
+                optionsEl.classList.remove('hidden');
+                const items = stage.options.map((opt, idx) => ({ text: opt, isCorrect: idx === stage.correctIndex }));
+                for (let i = items.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [items[i], items[j]] = [items[j], items[i]];
+                }
+                currentCorrectShuffledIdx = items.findIndex(x => x.isCorrect);
+                items.forEach((item, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn w-full text-right p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border-2 border-slate-700 hover:border-cyan-500/70 text-slate-100 font-semibold text-sm sm:text-base transition flex items-center gap-3 cursor-pointer';
+                    btn.innerHTML = `<span class="w-7 h-7 shrink-0 rounded-lg bg-slate-800 border border-slate-600 flex items-center justify-center text-xs font-bold text-cyan-400">${idx + 1}</span><span>${item.text}</span>`;
+                    btn.onclick = () => checkAnswer(idx, btn);
+                    optionsEl.appendChild(btn);
+                });
+            }
+
+            startTimer();
+        }
+
+        // المرحلة ٣: لغز الترتيب التسلسلي لدورة الحياة
+        function renderOrderPuzzle(stage, container) {
+            currentOrderSelection = [];
+            const shuffled = [...stage.items];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+
+            const drawUI = () => {
+                container.innerHTML = '';
+
+                // منطقة عرض التسلسل المختار
+                const slotsBox = document.createElement('div');
+                slotsBox.className = 'p-4 rounded-2xl bg-slate-900/60 border border-slate-700 space-y-2';
+                const slotsTitle = document.createElement('div');
+                slotsTitle.className = 'text-xs font-bold text-cyan-400 mb-2';
+                slotsTitle.textContent = 'التسلسل الذي اخترته (اضغط على المرحلة لإضافتها):';
+                slotsBox.appendChild(slotsTitle);
+
+                const slotsRow = document.createElement('div');
+                slotsRow.className = 'flex flex-wrap items-center gap-2';
+                for (let i = 0; i < stage.items.length; i++) {
+                    const id = currentOrderSelection[i];
+                    const itemObj = id ? stage.items.find(x => x.id === id) : null;
+                    const slot = document.createElement('div');
+                    slot.className = itemObj
+                        ? 'px-3 py-2 rounded-xl bg-cyan-500/20 border border-cyan-500 text-white text-xs sm:text-sm font-bold'
+                        : 'px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-500 text-xs sm:text-sm';
+                    slot.textContent = itemObj ? `${i + 1}. ${itemObj.text}` : `${i + 1}. ...`;
+                    slotsRow.appendChild(slot);
+                }
+                slotsBox.appendChild(slotsRow);
+                container.appendChild(slotsBox);
+
+                // أزرار المراحل للاختيار
+                const pool = document.createElement('div');
+                pool.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+                shuffled.forEach(item => {
+                    const isSelected = currentOrderSelection.includes(item.id);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.disabled = isSelected || stageAnswered;
+                    btn.className = isSelected
+                        ? 'p-3 rounded-2xl bg-slate-800 border border-slate-700 text-slate-500 text-sm font-semibold opacity-50 cursor-default'
+                        : 'p-3 rounded-2xl bg-slate-900/80 hover:bg-slate-800 border-2 border-slate-700 hover:border-cyan-500/70 text-white text-sm font-bold transition cursor-pointer';
+                    btn.textContent = item.text;
+                    btn.onclick = () => {
+                        if (stageAnswered || isSelected) return;
+                        sfx.click();
+                        currentOrderSelection.push(item.id);
+                        drawUI();
+                    };
+                    pool.appendChild(btn);
+                });
+                container.appendChild(pool);
+
+                // أزرار التحكم (تحقق / إعادة الترتيب)
+                const actions = document.createElement('div');
+                actions.className = 'flex flex-wrap gap-2 mt-4';
+
+                const resetBtn = document.createElement('button');
+                resetBtn.type = 'button';
+                resetBtn.disabled = stageAnswered || currentOrderSelection.length === 0;
+                resetBtn.className = 'px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-semibold cursor-pointer';
+                resetBtn.textContent = 'إعادة الترتيب ↺';
+                resetBtn.onclick = () => {
+                    if (stageAnswered) return;
+                    sfx.click();
+                    currentOrderSelection = [];
+                    drawUI();
+                };
+
+                const checkBtn = document.createElement('button');
+                checkBtn.type = 'button';
+                checkBtn.disabled = stageAnswered || currentOrderSelection.length !== stage.items.length;
+                checkBtn.className = (currentOrderSelection.length === stage.items.length && !stageAnswered)
+                    ? 'px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-sm font-extrabold cursor-pointer'
+                    : 'px-5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-500 text-sm font-bold cursor-not-allowed';
+                checkBtn.textContent = 'تحقق من الترتيب ✓';
+                checkBtn.onclick = () => {
+                    if (stageAnswered || currentOrderSelection.length !== stage.items.length) return;
+                    const isCorrect = stage.correctOrder.every((id, idx) => currentOrderSelection[idx] === id);
+                    if (isCorrect) {
+                        completeStageSuccess(stage);
+                        drawUI();
+                    } else {
+                        currentOrderSelection = [];
+                        applyWrongAttempt(stage, 'الترتيب غير صحيح! تم خصم قلب واحد، حاول مرة أخرى.');
+                        drawUI();
+                    }
+                };
+
+                actions.appendChild(checkBtn);
+                actions.appendChild(resetBtn);
+                container.appendChild(actions);
+            };
+
+            drawUI();
+        }
+
+        // المرحلة ٥: لعبة تصنيف ومطابقة (الشريطية العزلاء مقابل المسلحة)
+        function renderClassifyPuzzle(stage, container) {
+            classifySelections = {};
+
+            const drawUI = () => {
+                container.innerHTML = '';
+
+                stage.items.forEach((item, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'p-4 rounded-2xl bg-slate-900/80 border border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3';
+
+                    const label = document.createElement('div');
+                    label.className = 'text-sm sm:text-base font-semibold text-white flex-1';
+                    label.textContent = item.text;
+                    row.appendChild(label);
+
+                    const btns = document.createElement('div');
+                    btns.className = 'flex gap-2 shrink-0';
+
+                    const makeBtn = (val, text) => {
+                        const selected = classifySelections[idx] === val;
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.disabled = stageAnswered;
+                        b.className = selected
+                            ? 'px-3 py-2 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs sm:text-sm cursor-pointer'
+                            : 'px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold text-xs sm:text-sm cursor-pointer';
+                        b.textContent = text;
+                        b.onclick = () => {
+                            if (stageAnswered) return;
+                            sfx.click();
+                            classifySelections[idx] = val;
+                            drawUI();
+                        };
+                        return b;
+                    };
+
+                    btns.appendChild(makeBtn('unarmed', 'الشريطية العزلاء'));
+                    btns.appendChild(makeBtn('armed', 'الشريطية المسلحة'));
+                    row.appendChild(btns);
+                    container.appendChild(row);
+                });
+
+                const allPicked = Object.keys(classifySelections).length === stage.items.length;
+                const checkBtn = document.createElement('button');
+                checkBtn.type = 'button';
+                checkBtn.disabled = stageAnswered || !allPicked;
+                checkBtn.className = (allPicked && !stageAnswered)
+                    ? 'w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-sm sm:text-base font-extrabold cursor-pointer mt-2'
+                    : 'w-full py-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-500 text-sm sm:text-base font-bold cursor-not-allowed mt-2';
+                checkBtn.textContent = 'تحقق من التصنيف ✓';
+                checkBtn.onclick = () => {
+                    if (stageAnswered || !allPicked) return;
+                    const isCorrect = stage.items.every((item, idx) => classifySelections[idx] === item.target);
+                    if (isCorrect) {
+                        completeStageSuccess(stage);
+                        drawUI();
+                    } else {
+                        applyWrongAttempt(stage, 'بعض التصنيفات غير صحيحة! تم خصم قلب واحد، راجع اختياراتك وحاول مجدداً.');
+                    }
+                };
+                container.appendChild(checkBtn);
+            };
+
+            drawUI();
+        }
+
+        function checkAnswer(selectedIdx, btnElement) {
+            if (stageAnswered || state.hearts <= 0) return;
+            const stage = STAGES[state.currentStage];
+
+            if (selectedIdx === currentCorrectShuffledIdx) {
+                // تلوين الزر الصحيح وتعطيل البقية
+                document.querySelectorAll('.option-btn').forEach((b, i) => {
+                    b.disabled = true;
+                    b.classList.add('cursor-default');
+                    if (i === selectedIdx) {
+                        b.className = 'option-btn w-full text-right p-4 rounded-2xl bg-emerald-500/20 border-2 border-emerald-500 text-emerald-100 font-bold text-sm sm:text-base flex items-center gap-3';
+                    } else {
+                        b.classList.add('opacity-50');
+                    }
+                });
+                completeStageSuccess(stage);
+            } else {
+                btnElement.disabled = true;
+                btnElement.className = 'option-btn w-full text-right p-4 rounded-2xl bg-red-500/15 border-2 border-red-500/70 text-red-200 font-semibold text-sm sm:text-base flex items-center gap-3 opacity-75 cursor-not-allowed';
+                applyWrongAttempt(stage, 'إجابة غير صحيحة! تم خصم قلب واحد.');
+            }
+        }
+
+        // حساب النقاط عند النجاح (مع نقاط السرعة في وضع التحدي)
+        function completeStageSuccess(stage) {
+            stageAnswered = true;
+            stopTimer();
+            sfx.correct();
+
+            const earned = state.mode === 'challenge' ? (15 + Math.max(0, timeLeft)) : 20;
+            state.score += earned;
+            saveProgress();
+            updateHUD();
+
+            showFeedback(
+                'success',
+                `أحسنت! إجابة صحيحة (+${earned} نقطة).`,
+                stage.explanation
+            );
+
+            const nextBtnWrapper = document.getElementById('nextBtnWrapper');
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.textContent = state.currentStage === STAGES.length - 1
+                ? 'عرض شهادة الإنجاز 🏆'
+                : 'الانتقال للمرحلة التالية ←';
+            nextBtnWrapper.classList.remove('hidden');
+        }
+
+        // خصم قلب وعرض التلميح عند المحاولة الخاطئة
+        function applyWrongAttempt(stage, titleText) {
+            sfx.wrong();
+            state.hearts = Math.max(0, state.hearts - 1);
+            saveProgress();
+            updateHUD();
+
+            const card = document.getElementById('stageCard');
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 400);
+
+            showFeedback('error', titleText, `تلميح: ${stage.hint}`);
+
+            if (state.hearts <= 0) {
+                stopTimer();
+                setTimeout(() => showEndScreen(false), 1500);
+            } else if (state.mode === 'challenge') {
+                // إعادة ضبط المؤقت للمحاولة التالية
+                startTimer();
+            }
+        }
+
+        function showFeedback(type, title, body) {
+            const box = document.getElementById('feedbackBox');
+            const titleEl = document.getElementById('feedbackTitle');
+            const bodyEl = document.getElementById('feedbackBody');
+            box.classList.remove('hidden');
+
+            if (type === 'success') {
+                box.className = 'rounded-2xl p-4 sm:p-5 border border-emerald-500/50 bg-emerald-500/10 text-sm sm:text-base leading-relaxed mt-4';
+                titleEl.className = 'font-extrabold mb-1 text-emerald-400';
+            } else if (type === 'warning') {
+                box.className = 'rounded-2xl p-4 sm:p-5 border border-amber-500/50 bg-amber-500/10 text-sm sm:text-base leading-relaxed mt-4';
+                titleEl.className = 'font-extrabold mb-1 text-amber-400';
+            } else {
+                box.className = 'rounded-2xl p-4 sm:p-5 border border-red-500/50 bg-red-500/10 text-sm sm:text-base leading-relaxed mt-4';
+                titleEl.className = 'font-extrabold mb-1 text-red-400';
+            }
+            titleEl.textContent = title;
+            bodyEl.textContent = body;
+        }
+
+        function nextStage() {
+            sfx.click();
+            state.currentStage++;
+            if (state.currentStage >= STAGES.length) {
+                saveProgress();
+                showEndScreen(true);
+            } else {
+                saveProgress();
+                renderStage();
+            }
+        }
+
+        // ============================================================
+        // 8. شاشة النهاية وشهادة الإنجاز
+        // ============================================================
+        // 8. شاشة النهاية وشهادة الإنجاز + التأثير الاحتفالي (Confetti)
+        // ============================================================
+        function startConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            if (!canvas) return;
+            canvas.classList.remove('hidden');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#22d3ee', '#10b981', '#fbbf24', '#f472b6', '#818cf8', '#ffffff'];
+            const pieces = Array.from({ length: 120 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * -canvas.height,
+                w: 6 + Math.random() * 6,
+                h: 6 + Math.random() * 8,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vy: 2 + Math.random() * 3.5,
+                vx: (Math.random() - 0.5) * 2,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.15
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = false;
+                pieces.forEach(p => {
+                    p.y += p.vy;
+                    p.x += p.vx;
+                    p.rot += p.vrot;
+                    if (p.y < canvas.height + 20) active = true;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                if (active) {
+                    confettiAnimId = requestAnimationFrame(draw);
+                } else {
+                    stopConfetti();
+                }
+            }
+            stopConfetti();
+            confettiAnimId = requestAnimationFrame(draw);
+        }
+
+        function stopConfetti() {
+            if (confettiAnimId) {
+                cancelAnimationFrame(confettiAnimId);
+                confettiAnimId = null;
+            }
+            const canvas = document.getElementById('confettiCanvas');
+            if (canvas) {
+                canvas.classList.add('hidden');
+                const ctx = canvas.getContext('2d');
+                if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        function showEndScreen(won) {
+            stopTimer();
+            showScreen('endScreen');
+            document.getElementById('certPlayerName').textContent = state.playerName;
+            const maxScore = state.mode === 'challenge' ? 225 : 100;
+            document.getElementById('certScore').textContent = `${state.score} / ${maxScore}`;
+            document.getElementById('certHearts').textContent = `${state.hearts} / 3`;
+            const todayStr = new Date().toLocaleDateString('ar-SY', { year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('certDate').textContent = `تاريخ الإنجاز: ${todayStr}`;
+
+            // حساب رتبة الباحث (Badge) حسب النتيجة
+            const pct = (state.score / maxScore) * 100;
+            const badgeEl = document.getElementById('certBadge');
+            if (badgeEl) {
+                if (won && pct >= 80) {
+                    badgeEl.textContent = 'الرتبة: 🥇 خبير المختبر';
+                } else if (won && pct >= 50) {
+                    badgeEl.textContent = 'الرتبة: 🥈 باحث متميز';
+                } else {
+                    badgeEl.textContent = 'الرتبة: 🥉 باحث متدرب';
+                }
+            }
+
+            if (won) {
+                sfx.win();
+                startConfetti();
+                document.getElementById('endEmoji').textContent = '🏆';
+                document.getElementById('endTitle').textContent = 'شهادة إنجاز علمي';
+                document.getElementById('endSubtitle').textContent = 'مبارك! لقد نجحت في فك شيفرة المختبر وإتمام جميع مراحل درس شعبة الديدان المنبسطة.';
+            } else {
+                stopConfetti();
+                document.getElementById('endEmoji').textContent = '💔';
+                document.getElementById('endTitle').textContent = 'انتهت المحاولات';
+                document.getElementById('endSubtitle').textContent = 'لقد نفدت جميع القلوب. يمكنك إعادة التحدي والمحاولة مرة أخرى لتعزيز معرفتك بالدرس.';
+            }
+        }
+
+        function restartFromEnd() {
+            sfx.click();
+            stopConfetti();
+            closeSummaryModal();
+            clearProgress();
+            document.getElementById('resumeBox').classList.add('hidden');
+            showScreen('startScreen');
+        }
+
+        function openSummaryModal() {
+            sfx.click();
+            const modal = document.getElementById('summaryModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+            }
+        }
+
+        function closeSummaryModal() {
+            sfx.click();
+            const modal = document.getElementById('summaryModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.style.display = 'none';
+            }
+        }
+
+        // دعم لوحة المفاتيح: الأرقام (1-4) للاختيار، و Enter للانتقال للمرحلة التالية
+        document.addEventListener('keydown', (e) => {
+            const gameScreen = document.getElementById('gameScreen');
+            if (!gameScreen || gameScreen.classList.contains('hidden')) return;
+
+            if (e.key === 'Enter' && stageAnswered) {
+                const nextBtnWrapper = document.getElementById('nextBtnWrapper');
+                if (nextBtnWrapper && !nextBtnWrapper.classList.contains('hidden')) {
+                    e.preventDefault();
+                    nextStage();
+                }
+                return;
+            }
+
+            if (['1', '2', '3', '4'].includes(e.key) && !stageAnswered) {
+                const optionsContainer = document.getElementById('optionsContainer');
+                if (optionsContainer && !optionsContainer.classList.contains('hidden')) {
+                    const idx = parseInt(e.key, 10) - 1;
+                    const buttons = optionsContainer.querySelectorAll('.option-btn');
+                    if (buttons[idx] && !buttons[idx].disabled) {
+                        buttons[idx].click();
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
