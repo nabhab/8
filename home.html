@@ -22,11 +22,17 @@ b{display:block;font-size:1.1rem}small{color:var(--mute);font-size:.9rem}
 h2{font-size:1.35rem;margin:1.5rem 0 .75rem;border-inline-start:6px solid #2fae8a;padding-inline-start:.6rem}
 em{display:block;font-style:normal;font-size:.95rem;margin-top:.4rem;line-height:1.6}
 mark{background:#c4302b;color:#fff;font-size:.75rem;padding:.1rem .5rem;border-radius:1rem;white-space:nowrap}
+a.done small::after{content:" ✓ فتحته";color:#1f9d63;font-weight:700}
 </style>
 </head>
 <body>
 <header><h1>🔬 مختبر الأحياء</h1><p>الصف الثامن: اختر عدسة واكتشف الكائن الحي</p></header>
 <main>
+<section id="prog" style="background:var(--card);border-radius:1.25rem;padding:1rem 1.25rem">
+<div id="pt" role="status"></div>
+<progress id="pb" value="0" max="1" aria-label="الدروس التي فتحتها" style="width:100%;height:1rem;accent-color:#2fae8a"></progress>
+<button id="pr" type="button" style="border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem;padding:0">ابدأ من جديد</button>
+</section>
 <h2>دروس الكتاب</h2>
 <ol class="book">
 <li style="--c:#2f7fd1"><a href="https://nabhab.github.io/8/" data-goatcounter-click="open-part1" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="18"/><path d="M41 41l14 14"/><circle cx="24" cy="25" r="5"/><path d="M33 33h3"/></svg></i><span><b>الجزء الأول من كتاب الثامن</b><small>حتى درس معائيات الجوف</small><em>من هنا تبدأ رحلتك في عالم الأحياء</em></span></a></li>
@@ -43,6 +49,7 @@ mark{background:#c4302b;color:#fff;font-size:.75rem;padding:.1rem .5rem;border-r
 <li style="--c:#8a7a0c"><a href="https://nabhab.github.io/8/insects.html" data-goatcounter-click="open-insects.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="42" rx="9" ry="16"/><circle cx="32" cy="18" r="7"/><path d="M28 12l-7-8M36 12l7-8M23 34L9 28M23 44H8M25 52l-12 9M41 34l14-6M41 44h15M39 52l12 9M24 40h16M24 48h16"/></svg></i><span><b>الحشرات</b><small>مراجعة</small><em>ما الذي يميّز الحشرة عن العنكبوت؟</em></span></a></li>
 <li style="--c:#3567c9"><a href="https://nabhab.github.io/8/Popartho.html" data-goatcounter-click="open-Popartho.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8h24v14a12 12 0 0 1-24 0zM20 14H9c0 10 5 14 13 14M44 14h11c0 10-5 14-13 14M32 34v12M22 56h20l-3-10H25z"/></svg></i><span><b>تحدي مفصليات الأرجل <mark>جديد</mark></b><small>تحدي</small><em>اختبر معلوماتك عن مفصليات الأرجل</em></span></a></li>
 <li style="--c:#a8456b"><a href="https://nabhab.github.io/8/Rakhawiat.html" data-goatcounter-click="open-Rakhawiat.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="30" r="19"/><path d="M26 30a5 5 0 1 1 8 4c-6 7-18 1-16-8 3-13 24-11 24 4v14"/><path d="M6 54h40c8 0 10-6 10-18M54 37l-4-14M57 36l5-12"/></svg></i><span><b>الرخويات <mark>جديد</mark></b><small>مراجعة</small><em>كيف يحمي الحلزون جسمه الرخو؟</em></span></a></li>
+<li style="--c:#c45a12"><a href="https://nabhab.github.io/8/shawkiat.html" data-goatcounter-click="open-shawkiat.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l7 19h20L43 36l7 22-18-13-18 13 7-22L5 24h20z"/><circle cx="32" cy="33" r="3"/></svg></i><span><b>تحدي شوكيات الجلد <mark>جديد</mark></b><small>تحدي</small><em>كيف يتحرك نجم البحر دون أرجل حقيقية؟</em></span></a></li>
 </ol>
 </main>
 <footer style="max-width:44rem;margin:0 auto 1.5rem;padding:1.25rem;background:var(--card);border:2px solid #2fae8a;border-radius:1.25rem;text-align:center;width:calc(100% - 2rem);box-sizing:border-box">
@@ -60,6 +67,30 @@ fetch("https://nabhan.goatcounter.com/counter/"+encodeURIComponent("/8/home.html
 .then(function(r){if(!r.ok)throw 0;return r.json()})
 .then(function(d){document.getElementById("vn").textContent=d.count;})
 .catch(function(){});
+</script>
+<script>
+(function(){
+var links=document.querySelectorAll("ol a"),key="nabhan-opened",seen=[];
+try{seen=JSON.parse(localStorage.getItem(key))||[]}catch(e){}
+function save(){try{localStorage.setItem(key,JSON.stringify(seen))}catch(e){}}
+function show(){
+var n=0;
+links.forEach(function(a){
+var on=seen.indexOf(a.getAttribute("href"))>-1;
+a.classList.toggle("done",on);if(on)n++;
+});
+document.getElementById("pb").max=links.length;
+document.getElementById("pb").value=n;
+document.getElementById("pt").textContent=n===links.length?"🎉 أحسنت! فتحت جميع الدروس":"فتحت "+n+" من "+links.length+" من الدروس";
+}
+links.forEach(function(a){
+function mark(){var u=a.getAttribute("href");if(seen.indexOf(u)<0){seen.push(u);save();show()}}
+a.addEventListener("click",mark);
+a.addEventListener("auxclick",function(e){if(e.button===1)mark()});
+});
+document.getElementById("pr").addEventListener("click",function(){seen=[];save();show()});
+show();
+})();
 </script>
 </body>
 </html>
