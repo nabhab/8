@@ -23,33 +23,63 @@ h2{font-size:1.35rem;margin:1.5rem 0 .75rem;border-inline-start:6px solid #2fae8
 em{display:block;font-style:normal;font-size:.95rem;margin-top:.4rem;line-height:1.6}
 mark{background:#c4302b;color:#fff;font-size:.75rem;padding:.1rem .5rem;border-radius:1rem;white-space:nowrap}
 a.done small::after{content:" ✓ فتحته";color:#1f9d63;font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem}
+nav button{font:inherit;cursor:pointer;background:var(--card);color:var(--ink);border:2px solid #2fae8a;border-radius:2rem;padding:.4rem 1rem}
+header{background:linear-gradient(135deg,#5b35d5,#0f8f8a 70%,#22a85a)}
+h2{border:0;padding:.4rem 1.1rem;background:#5b35d5;color:#fff;border-radius:2rem;width:max-content;max-width:100%;box-sizing:border-box;margin-top:2rem;scroll-margin-top:1rem}
+.lvl{display:inline-block;background:#ffd23f;color:#2b1a00;border-radius:1rem;padding:0 .6rem;margin-inline-end:.5rem;font-size:.85rem}
+a{border:2px solid var(--c);border-bottom-width:8px;transition:transform .15s}
+ol a:hover{transform:translateY(-4px)}ol a:active{transform:translateY(2px)}
+i{background:var(--c);color:#fff;border:0;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent)}
+a.done{background:color-mix(in srgb,#22a85a 16%,var(--card))}
+#prog{border:3px solid #5b35d5}#pb{accent-color:#5b35d5}
+#rank{font-weight:800;font-size:1.2rem}
+@media (prefers-reduced-motion:reduce){a{transition:none}ol a:hover{transform:none}}
 </style>
 </head>
 <body>
 <header><h1>🔬 مختبر الأحياء</h1><p>الصف الثامن: اختر عدسة واكتشف الكائن الحي</p></header>
 <main>
 <section id="prog" style="background:var(--card);border-radius:1.25rem;padding:1rem 1.25rem">
+<div id="rank"></div>
 <div id="pt" role="status"></div>
 <progress id="pb" value="0" max="1" aria-label="الدروس التي فتحتها" style="width:100%;height:1rem;accent-color:#2fae8a"></progress>
 <button id="pr" type="button" style="border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem;padding:0">ابدأ من جديد</button>
 </section>
-<h2>دروس الكتاب</h2>
+<nav aria-label="الانتقال إلى الشعبة"><button type="button" data-to="g1">معائيات الجوف</button><button type="button" data-to="g2">الديدان</button><button type="button" data-to="g3">الرخويات</button><button type="button" data-to="g4">مفصليات الأرجل</button><button type="button" data-to="g5">شوكيات الجلد</button><button type="button" data-to="final">🏆 التحدي الختامي للفصل</button></nav>
+<h2 id="start">البداية</h2>
 <ol class="book">
 <li style="--c:#2f7fd1"><a href="https://nabhab.github.io/8/" data-goatcounter-click="open-part1" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="18"/><path d="M41 41l14 14"/><circle cx="24" cy="25" r="5"/><path d="M33 33h3"/></svg></i><span><b>الجزء الأول من كتاب الثامن</b><small>حتى درس معائيات الجوف</small><em>من هنا تبدأ رحلتك في عالم الأحياء</em></span></a></li>
+</ol>
+<h2 id="g1"><span class="lvl">المستوى 1</span>معائيات الجوف</h2>
+<ol>
 <li style="--c:#c2479a"><a href="https://nabhab.github.io/8/part2.html" data-goatcounter-click="open-part2.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 30c0-28 40-28 40 0z"/><path d="M18 34c-5 9 5 13 0 22M32 34c-5 9 5 13 0 22M46 34c-5 9 5 13 0 22"/></svg></i><span><b>معائيات الجوف</b><small>درس</small><em>كيف يلسع قنديل البحر فريسته؟</em></span></a></li>
 <li style="--c:#23915a"><a href="https://nabhab.github.io/8/hydra.html" data-goatcounter-click="open-hydra.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 56V26h10v30M20 57h24"/><path d="M28 26C12 24 18 10 8 8M31 24C30 14 22 12 26 5M35 24c2-10 12-9 9-19M37 27c16-2 9-16 20-18"/></svg></i><span><b>هيدرية الماء العذب</b><small>درس</small><em>كيف تعوّض الهيدرا ما تفقده من جسمها؟</em></span></a></li>
 </ol>
-<h2>المراجعات</h2>
-<!-- لإضافة مراجعة: انسخ سطر li كاملا وغيّر الرابط والعنوان والسؤال -->
+<h2 id="g2"><span class="lvl">المستوى 2</span>الديدان</h2>
 <ol>
 <li style="--c:#b86a1f"><a href="https://nabhab.github.io/8/Wormflat.html" data-goatcounter-click="open-Wormflat.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l16 14c-6 10-2 30-16 38-14-8-10-28-16-38z"/><circle cx="27" cy="20" r="2"/><circle cx="37" cy="20" r="2"/></svg></i><span><b>الديدان المنبسطة</b><small>مراجعة</small><em>لماذا سُمّيت منبسطة؟</em></span></a></li>
 <li style="--c:#7a5bc7"><a href="https://nabhab.github.io/8/worm208.html" data-goatcounter-click="open-worm208.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 50c10 12 22-4 18-16S30 8 42 14s0 22 8 28 8-2 7-8"/></svg></i><span><b>الديدان الحبلية</b><small>مراجعة</small><em>لماذا نغسل الخضار جيدًا قبل أكلها؟</em></span></a></li>
 <li style="--c:#c4503f"><a href="https://nabhab.github.io/8/phylum_annelida.html" data-goatcounter-click="open-phylum_annelida.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="42" r="6"/><circle cx="20" cy="34" r="7"/><circle cx="31" cy="34" r="7"/><circle cx="41" cy="30" r="7"/><circle cx="51" cy="22" r="8"/><path d="M52 14l2-8M57 17l5-5"/></svg></i><span><b>الديدان الحلقية</b><small>مراجعة</small><em>لماذا دودة الأرض صديقة المزارع؟</em></span></a></li>
+</ol>
+<h2 id="g3"><span class="lvl">المستوى 3</span>الرخويات</h2>
+<ol>
+<li style="--c:#a8456b"><a href="https://nabhab.github.io/8/Rakhawiat.html" data-goatcounter-click="open-Rakhawiat.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="30" r="19"/><path d="M26 30a5 5 0 1 1 8 4c-6 7-18 1-16-8 3-13 24-11 24 4v14"/><path d="M6 54h40c8 0 10-6 10-18M54 37l-4-14M57 36l5-12"/></svg></i><span><b>الرخويات</b><small>مراجعة</small><em>كيف يحمي الحلزون جسمه الرخو؟</em></span></a></li>
+</ol>
+<h2 id="g4"><span class="lvl">المستوى 4</span>مفصليات الأرجل</h2>
+<ol>
 <li style="--c:#0f7c8c"><a href="https://nabhab.github.io/8/arthopoda.html" data-goatcounter-click="open-arthopoda.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="38" rx="14" ry="11"/><path d="M20 33L8 26V16M44 33l12-7V16M19 41L7 46l-2 9M45 41l12 5 2 9M26 28l-3-9M38 28l3-9"/><circle cx="8" cy="12" r="4"/><circle cx="56" cy="12" r="4"/></svg></i><span><b>مفصليات الأرجل</b><small>مراجعة</small><em>أكبر شعبة في المملكة الحيوانية</em></span></a></li>
 <li style="--c:#8a7a0c"><a href="https://nabhab.github.io/8/insects.html" data-goatcounter-click="open-insects.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="42" rx="9" ry="16"/><circle cx="32" cy="18" r="7"/><path d="M28 12l-7-8M36 12l7-8M23 34L9 28M23 44H8M25 52l-12 9M41 34l14-6M41 44h15M39 52l12 9M24 40h16M24 48h16"/></svg></i><span><b>الحشرات</b><small>مراجعة</small><em>ما الذي يميّز الحشرة عن العنكبوت؟</em></span></a></li>
-<li style="--c:#3567c9"><a href="https://nabhab.github.io/8/Popartho.html" data-goatcounter-click="open-Popartho.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8h24v14a12 12 0 0 1-24 0zM20 14H9c0 10 5 14 13 14M44 14h11c0 10-5 14-13 14M32 34v12M22 56h20l-3-10H25z"/></svg></i><span><b>تحدي مفصليات الأرجل <mark>جديد</mark></b><small>تحدي</small><em>اختبر معلوماتك عن مفصليات الأرجل</em></span></a></li>
-<li style="--c:#a8456b"><a href="https://nabhab.github.io/8/Rakhawiat.html" data-goatcounter-click="open-Rakhawiat.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="30" r="19"/><path d="M26 30a5 5 0 1 1 8 4c-6 7-18 1-16-8 3-13 24-11 24 4v14"/><path d="M6 54h40c8 0 10-6 10-18M54 37l-4-14M57 36l5-12"/></svg></i><span><b>الرخويات <mark>جديد</mark></b><small>مراجعة</small><em>كيف يحمي الحلزون جسمه الرخو؟</em></span></a></li>
-<li style="--c:#c45a12"><a href="https://nabhab.github.io/8/shawkiat.html" data-goatcounter-click="open-shawkiat.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l7 19h20L43 36l7 22-18-13-18 13 7-22L5 24h20z"/><circle cx="32" cy="33" r="3"/></svg></i><span><b>تحدي شوكيات الجلد <mark>جديد</mark></b><small>تحدي</small><em>كيف يتحرك نجم البحر دون أرجل حقيقية؟</em></span></a></li>
+<li style="--c:#3567c9"><a href="https://nabhab.github.io/8/Popartho.html" data-goatcounter-click="open-Popartho.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8h24v14a12 12 0 0 1-24 0zM20 14H9c0 10 5 14 13 14M44 14h11c0 10-5 14-13 14M32 34v12M22 56h20l-3-10H25z"/></svg></i><span><b>تحدي مفصليات الأرجل</b><small>تحدي</small><em>اختبر معلوماتك عن مفصليات الأرجل</em></span></a></li>
+</ol>
+<h2 id="g5"><span class="lvl">المستوى 5</span>شوكيات الجلد</h2>
+<ol>
+<li style="--c:#c45a12"><a href="https://nabhab.github.io/8/shawkiat.html" data-goatcounter-click="open-shawkiat.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5l7 19h20L43 36l7 22-18-13-18 13 7-22L5 24h20z"/><circle cx="32" cy="33" r="3"/></svg></i><span><b>تحدي شوكيات الجلد</b><small>تحدي</small><em>كيف يتحرك نجم البحر دون أرجل حقيقية؟</em></span></a></li>
+<li style="--c:#6b3fa0"><a href="https://nabhab.github.io/8/knfz.html" data-goatcounter-click="open-knfz.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><circle cx="32" cy="34" r="16"/><path d="M32 18V4"/><path d="M32 50v10"/><path d="M16 34H3"/><path d="M48 34h13"/><path d="M21 23L10 12"/><path d="M43 23l11-11"/><path d="M21 45l-10 11"/><path d="M43 45l11 11"/></svg></i><span><b>تحدي قنفذ البحر</b><small>تحدي</small><em>ما فائدة الأشواك التي تغطي جسمه؟</em></span></a></li>
+</ol>
+<h2 id="final">🏆 التحدي الختامي للفصل</h2>
+<ol class="book">
+<li style="--c:#0f7c75"><a href="https://nabhab.github.io/8/lafakari.html" data-goatcounter-click="open-lafakari.html" target="_blank" rel="noopener"><i><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="27"/><path d="M42 20L36 36 22 44l6-16z"/><circle cx="32" cy="32" r="2"/></svg></i><span><b>تحدي حياة اللافقاريات</b><small>تحدي</small><em>هل تستطيع التمييز بين شُعب اللافقاريات؟</em></span></a></li>
 </ol>
 </main>
 <footer style="max-width:44rem;margin:0 auto 1.5rem;padding:1.25rem;background:var(--card);border:2px solid #2fae8a;border-radius:1.25rem;text-align:center;width:calc(100% - 2rem);box-sizing:border-box">
@@ -90,6 +120,15 @@ a.addEventListener("auxclick",function(e){if(e.button===1)mark()});
 });
 document.getElementById("pr").addEventListener("click",function(){seen=[];save();show()});
 show();
+})();
+</script>
+<script>document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){document.getElementById(b.dataset.to).scrollIntoView({behavior:"smooth"})})})</script>
+<script>
+(function(){
+var pb=document.getElementById("pb"),r=document.getElementById("rank");
+function upd(){var p=pb.value/pb.max;r.textContent=p===1?"🏆 عالِم الأحياء":p>=.6?"🧬 باحث متقدّم":p>=.25?"🔬 مستكشف":"🌱 مبتدئ";r.textContent="رتبتك: "+r.textContent}
+new MutationObserver(upd).observe(document.getElementById("pt"),{childList:true});
+upd();
 })();
 </script>
 </body>
